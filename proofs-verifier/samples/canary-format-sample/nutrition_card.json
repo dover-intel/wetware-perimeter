@@ -1,0 +1,146 @@
+{
+  "compliance": {
+    "excluded_art5_1_f_record_count": 0,
+    "pii_included": false,
+    "strict_text_timing_only": true,
+    "synthetic_clean_room_origin": true,
+    "zero_pii_gate_passed": true,
+    "zero_pii_pass_rate_pct": 100.0,
+    "zero_pii_records_passed": 750,
+    "zero_pii_records_screened": 750
+  },
+  "cryptographic_commitments": {
+    "canary_slice": {
+      "merkle_root": "7374958787a390208e84757c9388c7d6c74bf97efb7f1b577b9d546f8672de2e"
+    },
+    "canonicalization": "sorted-keys-utf8-compact-json",
+    "full_batch": {
+      "merkle_root": "a01a8b24cf28d2bc70182ad2b8979d615c7651cc12f162910deb1d2809f31b41"
+    },
+    "hash_algorithm": "SHA-256",
+    "key_id": "efce565974872099",
+    "merkle_tree_spec": "domain-separated-binary-sha256 (0x00 leaf / 0x01 node)",
+    "signature_algorithm": "ed25519"
+  },
+  "deterministic_seed": 202601,
+  "domains": {
+    "conversation_drift": {
+      "median_delta_seconds_distribution": {
+        "max": 55,
+        "min": 2,
+        "p50": 13.0,
+        "p95": 36.0
+      },
+      "merkle_root": "7800a2178a401f980fabb9688add6c7217af41bae70917fc0224b44d03ccb65d",
+      "record_count": 250,
+      "regime_distribution": {
+        "register_tone_shift": 62,
+        "repetition_collapse": 62,
+        "semantic_drift": 63,
+        "stable_resolution": 63
+      },
+      "share_pct": 33.33,
+      "steps_per_record": {
+        "max": 10,
+        "median": 10.0,
+        "min": 8
+      },
+      "total_steps": 2430
+    },
+    "creative_fatigue": {
+      "median_delta_seconds_distribution": {
+        "max": 142904,
+        "min": 9147,
+        "p50": 69161.0,
+        "p95": 128840.0
+      },
+      "merkle_root": "27dae08760ad75bd29325f6c68966fd6ff17be452ccfd9dc043365519c2e314c",
+      "record_count": 250,
+      "regime_distribution": {
+        "acute_burnout": 62,
+        "fresh_control": 63,
+        "gradual_wearout": 63,
+        "recovery_refresh": 62
+      },
+      "share_pct": 33.33,
+      "steps_per_record": {
+        "max": 13,
+        "median": 11.0,
+        "min": 9
+      },
+      "total_steps": 2721
+    },
+    "messaging_saturation": {
+      "median_delta_seconds_distribution": {
+        "max": 433161,
+        "min": 5319,
+        "p50": 84342.0,
+        "p95": 385037.95
+      },
+      "merkle_root": "cb950cb16d8a5b5f5de8a26babea3d0237a23f79bdcb528aeab6f3ec6ad83ac3",
+      "record_count": 250,
+      "regime_distribution": {
+        "channel_overlap_surge": 63,
+        "healthy_cadence": 63,
+        "thematic_saturation": 62,
+        "throttled_cooldown": 62
+      },
+      "share_pct": 33.33,
+      "steps_per_record": {
+        "max": 12,
+        "median": 10.0,
+        "min": 8
+      },
+      "total_steps": 2510
+    }
+  },
+  "eu_ai_act_art5_1_f_attestation": {
+    "biometric_or_av_input": false,
+    "education_or_student_use": false,
+    "workplace_or_hr_use": false
+  },
+  "generated_at_utc": "2026-12-22T23:15:00Z",
+  "input_scope": "anonymized_commercial_eval",
+  "modality": "text_and_timing_only",
+  "pack_version": "v0.1",
+  "policy_version": "wetware-cleanroom-policy-v1",
+  "privacy_attestation": {
+    "biometric_inputs": 0,
+    "network_egress_bytes": 0,
+    "pii_fields_ingested": 0
+  },
+  "proprietary_boundary_notice": {
+    "formal_verification_scope": "Formal boundary proofs cover zero-PII/non-biometric screening, non-interference, and receipt canonicalization; proprietary scoring models remain closed black-box engines.",
+    "proprietary_scoring_formulas_disclosed": false
+  },
+  "public_canary_slice": {
+    "commercial_rows_withheld": 735,
+    "merkle_inclusion_proofs_included": true,
+    "record_count": 15,
+    "sampling_method": "deterministic-stratified-across-domains-and-regimes",
+    "share_of_full_pack_pct": 2.0
+  },
+  "record_schema_version": "wetware.eval_record.v1",
+  "run_id": "wetware-eval-v0.1-commercial",
+  "schema_version": "wetware.nutrition_card.v1",
+  "totals": {
+    "domain_count": 3,
+    "total_records": 750,
+    "total_steps": 7661,
+    "vertical_count": 12
+  },
+  "vertical_distribution": {
+    "audio_publishing": 63,
+    "budget_fintech_tools": 62,
+    "coldchain_logistics": 62,
+    "cookware_pantry": 63,
+    "dev_observability": 63,
+    "home_espresso_gear": 62,
+    "indie_audio_keys": 62,
+    "outdoor_apparel": 63,
+    "pet_nutrition": 62,
+    "smart_home_climate": 62,
+    "specialty_coffee": 63,
+    "urban_ebikes": 63
+  }
+}

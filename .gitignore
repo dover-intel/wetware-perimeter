@@ -1,0 +1,19 @@
+# Build & runtime caches
+.lake/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Private keys & secrets (never commit private material; public verification keys allowed)
+*.pem
+!**/public_key.pem
+!**/*.pub.pem
+*.key
+.env
+.env.*
+
+# Local artifacts & OS files
+*.sqlite
+*.db
+.DS_Store

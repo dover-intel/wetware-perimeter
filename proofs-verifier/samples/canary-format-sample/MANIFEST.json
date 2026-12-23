@@ -1,0 +1,89 @@
+{
+  "artifacts": [
+    {
+      "bytes": 36742,
+      "name": "canary_creative_fatigue.jsonl",
+      "sha256": "8d75c7be6cda0c31cbb990920128f8511f08a706d44a64365b06e9fa23e98fbc"
+    },
+    {
+      "bytes": 27972,
+      "name": "canary_messaging_saturation.jsonl",
+      "sha256": "b878de87655b579dceb82e66a7977fbfdad27cd72d3c3e65fb191be0c78875a4"
+    },
+    {
+      "bytes": 22323,
+      "name": "canary_conversation_drift.jsonl",
+      "sha256": "f1e91b1ec9b41d1fdb6fd7276969831ebb194f39a76c643ccfdcbd9b3ecda94e"
+    },
+    {
+      "bytes": 87037,
+      "name": "canary_all.jsonl",
+      "sha256": "80bd972f0b73985c88863f8e6e49be912f8c4798d9e24b9d8b7fd809871bffd2"
+    },
+    {
+      "bytes": 27054,
+      "name": "CANARY_PROOFS.json",
+      "sha256": "e7942928b666901f349190b95ddbdf33371c9533dcd3f081537267f64eb05cd3"
+    },
+    {
+      "bytes": 4377,
+      "name": "nutrition_card.json",
+      "sha256": "c345919d88f31e8b43894729b68031e70e28ac9bf6b25efd75d3b36b4a952852"
+    },
+    {
+      "bytes": 3462,
+      "name": "NUTRITION_CARD.md",
+      "sha256": "53e7d7be58f567903e183653cadf4774fa02c18989c2da1ab8c410de02d54e8e"
+    },
+    {
+      "bytes": 113,
+      "name": "public_key.pem",
+      "sha256": "c678322029a004442844fa30fa887eb3fb64f961b1f08b03a46e382697b29fe4"
+    }
+  ],
+  "canary_slice": true,
+  "cohort_region": "SYNTHETIC_CLEANROOM",
+  "dataset_version": "v0.1.0",
+  "input_scope": "anonymized_commercial_eval",
+  "merkle_root": "7374958787a390208e84757c9388c7d6c74bf97efb7f1b577b9d546f8672de2e",
+  "nutrition_card_sha256": "c345919d88f31e8b43894729b68031e70e28ac9bf6b25efd75d3b36b4a952852",
+  "outcome": {
+    "full_batch_merkle_root": "a01a8b24cf28d2bc70182ad2b8979d615c7651cc12f162910deb1d2809f31b41",
+    "merkle_inclusion_proofs_file": "CANARY_PROOFS.json",
+    "pack_tier": "public_canary_slice",
+    "proprietary_scoring_formulas_disclosed": false
+  },
+  "pack_version": "v0.1",
+  "pii_included": false,
+  "policy_hash": "2ab1b12b9ff78dcd3a0e626af86bd7d1e4f430b2516c6164bed2dd49a0becb62",
+  "privacy_attestation": {
+    "biometric_inputs": 0,
+    "network_egress_bytes": 0,
+    "pii_fields_ingested": 0
+  },
+  "product": "clean-room-eval-pack",
+  "receipt_sha256": "f4b0dd90bf9ff95371f3185360245534a14890756a6da7b52682f7e24b63e8bb",
+  "record_count": 15,
+  "run_id": "wetware-eval-v0.1-canary",
+  "schema_version": "wetware.output.v1",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "efce565974872099",
+    "sig": "5S2Ie-fBwNgH2xkPv1qBu5nupQHkj_QmQ7qBYM_3gpDZ8Pjokj-I-4WyLMMc6ndJGH5ep__DVVju7OTHpT-GAA"
+  },
+  "status": "VERIFIED",
+  "summary": {
+    "canary_share_pct": 2,
+    "domain_counts": {
+      "conversation_drift": 5,
+      "creative_fatigue": 5,
+      "messaging_saturation": 5
+    },
+    "full_batch_record_count": 750,
+    "modality": "text_and_timing_only",
+    "pack_tier": "public_canary_slice",
+    "record_schema_version": "wetware.eval_record.v1"
+  },
+  "timestamp_utc": "2026-12-22T23:15:00Z",
+  "zero_pii_gate_passed": true
+}

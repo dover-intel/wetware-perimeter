@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wetware.doverintel.com/schemas/wetware-delivery-envelope.v1.schema.json",
+  "title": "Wetware Signed Delivery Envelope (v1)",
+  "description": "Schema for signed wetware.output.v1 delivery envelopes, pack manifests, and telemetry exporter outputs in wrapped and flat forms.",
+  "oneOf": [
+    { "$ref": "#/$defs/wrappedEnvelope" },
+    { "$ref": "#/$defs/flatPrivateDeploymentEnvelope" },
+    { "$ref": "#/$defs/flatGrowthAgencyFeedEnvelope" },
+    { "$ref": "#/$defs/flatAiEvalPackEnvelope" },
+    { "$ref": "#/$defs/flatV1PackManifestEnvelope" },
+    { "$ref": "#/$defs/flatV1ExporterFeedEnvelope" }
+  ],
+  "$defs": {
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "isoUtcTimestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?(?:Z|\\+00:00)$"
+    },
+    "privacyAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pii_fields_ingested",
+        "biometric_inputs",
+        "network_egress_bytes"
+      ],
+      "properties": {
+        "pii_fields_ingested": {
+          "type": "integer",
+          "const": 0
+        },
+        "biometric_inputs": {
+          "type": "integer",
+          "const": 0
+        },
+        "network_egress_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ed25519Signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "sig", "key_id"],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}={0,2}$",
+          "description": "64-byte Ed25519 signature encoded as base64url (unpadded 86 chars)."
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "Pinned public key fingerprint: first 16 lowercase hex chars of SHA-256(raw_ed25519_pubkey_32B)."
+        }
+      }
+    },
+    "packArtifactEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bytes", "sha256"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256Hex" }
+      }
+    },
+    "sha256Map": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/sha256Hex" }
+    },
+    "privateDeploymentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "const": "local-engine" },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": { "const": "text_and_timing_only" },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"]
+        },
+        "outcome": { "type": ["object", "string"] },
+        "input_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "engine_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "summary": { "type": "object" }
+      }
+    },
+    "growthAgencyFeedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "cohort_region",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["drift-sentinel-feed", "drift-feed"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "input_scope": { "type": "string", "enum": ["text_and_timing_only", "anonymized_commercial_eval"] },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"]
+        },
+        "outcome": { "type": ["object", "string"] },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "summary": { "type": "object" }
+      }
+    },
+    "aiEvalPackPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["clean-room-eval-pack", "cleanroom-pack"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": {
+          "type": "string",
+          "enum": ["anonymized_commercial_eval", "text_and_timing_only"]
+        },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"]
+        },
+        "outcome": { "type": ["object", "string"] },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dataset_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "canary_slice": { "type": "boolean" },
+        "nutrition_card_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "artifacts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/packArtifactEntry" }
+        },
+        "summary": { "type": "object" },
+        "zero_pii_gate_passed": { "const": true },
+        "pii_included": { "const": false },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" }
+      }
+    },
+    "v1PackManifestPayload": {
+      "type": "object",
+      "description": "Wetware v1 cleanroom-pack disk manifest variant carrying artifacts + summary without top-level status/outcome.",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "artifacts",
+        "summary"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["cleanroom-pack", "clean-room-eval-pack"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": {
+          "type": "string",
+          "enum": ["text_and_timing_only", "anonymized_commercial_eval"]
+        },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/packArtifactEntry" }
+        },
+        "summary": { "type": "object" },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "raw_text_included": { "const": false },
+        "pii_included": { "const": false },
+        "zero_pii_gate_passed": { "const": true },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" }
+      }
+    },
+    "v1ExporterFeedPayload": {
+      "type": "object",
+      "description": "Wetware v1 telemetry exporter variant (creative_attention_feed, ai_behavioral_pack, cleanroom_bundle) discriminated by top-level schema ('wetware.intelligence.feed.v1' or 'wetware.cleanroom.pack.v1').",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "schema",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "pack_type",
+        "biometric_fields_extracted",
+        "raw_text_included",
+        "pii_included",
+        "summary"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "schema": {
+          "type": "string",
+          "enum": ["wetware.intelligence.feed.v1", "wetware.cleanroom.pack.v1"]
+        },
+        "product": {
+          "enum": ["drift-feed", "drift-sentinel-feed", "cleanroom-pack", "clean-room-eval-pack"]
+        },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "generated_at": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": {
+          "type": "string",
+          "enum": ["text_and_timing_only", "anonymized_commercial_eval"]
+        },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "pack_type": {
+          "type": "string",
+          "enum": ["creative_attention_feed", "ai_behavioral_pack", "all", "creative", "ai"]
+        },
+        "biometric_fields_extracted": { "type": "integer", "const": 0 },
+        "raw_text_included": { "const": false },
+        "pii_included": { "const": false },
+        "invertible": { "const": false },
+        "zero_pii_gate_passed": { "const": true },
+        "summary": { "type": "object" },
+        "kernel_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kernel_backend": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "model_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "parameter_seed": { "type": "integer" },
+        "saturation_curve": { "type": "object" },
+        "holdout_calibration_error": { "type": "object" },
+        "cohort_count": { "type": "integer", "minimum": 0 },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "cohort_summary": { "type": "object" },
+        "cohorts": { "type": "array", "items": { "type": "object" } },
+        "records": { "type": "array", "items": { "type": "object" } },
+        "allowed_front_tiers": { "type": "array", "items": { "type": "string" } },
+        "packs": { "type": "object" },
+        "sha256sums": { "$ref": "#/$defs/sha256Map" },
+        "release_gate_notice": { "type": "array", "items": { "type": "string" } },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "artifacts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/packArtifactEntry" }
+        },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" }
+      }
+    },
+    "deliveryPayload": {
+      "oneOf": [
+        { "$ref": "#/$defs/privateDeploymentPayload" },
+        { "$ref": "#/$defs/growthAgencyFeedPayload" },
+        { "$ref": "#/$defs/aiEvalPackPayload" },
+        { "$ref": "#/$defs/v1PackManifestPayload" },
+        { "$ref": "#/$defs/v1ExporterFeedPayload" }
+      ]
+    },
+    "wrappedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payload", "receipt_sha256", "signature"],
+      "properties": {
+        "payload": { "$ref": "#/$defs/deliveryPayload" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    },
+    "flatPrivateDeploymentEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome",
+        "receipt_sha256",
+        "signature"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "const": "local-engine" },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": { "const": "text_and_timing_only" },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"] },
+        "outcome": { "type": ["object", "string"] },
+        "input_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "engine_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "summary": { "type": "object" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    },
+    "flatGrowthAgencyFeedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "cohort_region",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome",
+        "receipt_sha256",
+        "signature"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["drift-sentinel-feed", "drift-feed"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "input_scope": { "type": "string", "enum": ["text_and_timing_only", "anonymized_commercial_eval"] },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"] },
+        "outcome": { "type": ["object", "string"] },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "summary": { "type": "object" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    },
+    "flatAiEvalPackEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "privacy_attestation",
+        "record_count",
+        "status",
+        "outcome",
+        "receipt_sha256",
+        "signature"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["clean-room-eval-pack", "cleanroom-pack"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": { "type": "string", "enum": ["anonymized_commercial_eval", "text_and_timing_only"] },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["NOMINAL", "DRIFT_DETECTED", "VERIFIED", "DEGRADED", "REJECTED"] },
+        "outcome": { "type": ["object", "string"] },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dataset_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "canary_slice": { "type": "boolean" },
+        "nutrition_card_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/packArtifactEntry" } },
+        "summary": { "type": "object" },
+        "zero_pii_gate_passed": { "const": true },
+        "pii_included": { "const": false },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    },
+    "flatV1PackManifestEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "artifacts",
+        "summary",
+        "receipt_sha256",
+        "signature"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "product": { "enum": ["cleanroom-pack", "clean-room-eval-pack"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": { "type": "string", "enum": ["text_and_timing_only", "anonymized_commercial_eval"] },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "artifacts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/packArtifactEntry" } },
+        "summary": { "type": "object" },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "raw_text_included": { "const": false },
+        "pii_included": { "const": false },
+        "zero_pii_gate_passed": { "const": true },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    },
+    "flatV1ExporterFeedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "schema",
+        "product",
+        "run_id",
+        "timestamp_utc",
+        "input_scope",
+        "privacy_attestation",
+        "pack_type",
+        "biometric_fields_extracted",
+        "raw_text_included",
+        "pii_included",
+        "summary",
+        "receipt_sha256",
+        "signature"
+      ],
+      "properties": {
+        "schema_version": { "const": "wetware.output.v1" },
+        "schema": { "type": "string", "enum": ["wetware.intelligence.feed.v1", "wetware.cleanroom.pack.v1"] },
+        "product": { "enum": ["drift-feed", "drift-sentinel-feed", "cleanroom-pack", "clean-room-eval-pack"] },
+        "run_id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "timestamp_utc": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "generated_at": { "$ref": "#/$defs/isoUtcTimestamp" },
+        "input_scope": { "type": "string", "enum": ["text_and_timing_only", "anonymized_commercial_eval"] },
+        "privacy_attestation": { "$ref": "#/$defs/privacyAttestation" },
+        "pack_type": { "type": "string", "enum": ["creative_attention_feed", "ai_behavioral_pack", "all", "creative", "ai"] },
+        "biometric_fields_extracted": { "type": "integer", "const": 0 },
+        "raw_text_included": { "const": false },
+        "pii_included": { "const": false },
+        "invertible": { "const": false },
+        "zero_pii_gate_passed": { "const": true },
+        "summary": { "type": "object" },
+        "kernel_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kernel_backend": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "model_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "parameter_seed": { "type": "integer" },
+        "saturation_curve": { "type": "object" },
+        "holdout_calibration_error": { "type": "object" },
+        "cohort_count": { "type": "integer", "minimum": 0 },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "cohort_region": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "cohort_summary": { "type": "object" },
+        "cohorts": { "type": "array", "items": { "type": "object" } },
+        "records": { "type": "array", "items": { "type": "object" } },
+        "allowed_front_tiers": { "type": "array", "items": { "type": "string" } },
+        "packs": { "type": "object" },
+        "sha256sums": { "$ref": "#/$defs/sha256Map" },
+        "release_gate_notice": { "type": "array", "items": { "type": "string" } },
+        "pack_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pack_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "policy_hash": { "$ref": "#/$defs/sha256Hex" },
+        "merkle_root": { "$ref": "#/$defs/sha256Hex" },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/packArtifactEntry" } },
+        "eval_only": { "type": "boolean" },
+        "training_prohibited": { "type": "boolean" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256Hex" },
+        "signature": { "$ref": "#/$defs/ed25519Signature" }
+      }
+    }
+  }
+}

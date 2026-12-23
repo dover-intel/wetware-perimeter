@@ -1,0 +1,93 @@
+name: Wetware Perimeter CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-node-verification:
+    name: Gate, Verifier CLI, Containment & Proof Verifiers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Ed25519 verification dependency (cryptography)
+        run: python3 -m pip install --upgrade cryptography
+
+      - name: Run Trust Perimeter Zero-PII Gate tests (Python + Node.js parity)
+        run: python3 -m unittest trust-perimeter/gate/test_gate.py -v
+
+      - name: Run Offline Signed Receipt Verifier CLI tests
+        run: python3 -m unittest trust-perimeter/verifier-cli/test_verifier.py -v
+
+      - name: Run Containment release-signing, runner, and conformance tests
+        working-directory: containment
+        run: |
+          python3 -m unittest discover -s release-signing/tests -v
+          python3 -m unittest discover -s runner/tests -v
+          python3 -m unittest discover -s conformance/tests -v
+          python3 conformance/run_conformance.py --engine conformance/mock_stub_engine.py
+
+      - name: Run Proofs Verifier tests (Merkle, Commit-Reveal, Upworthy filter)
+        run: |
+          python3 -m unittest discover -s proofs-verifier/merkle/tests -v
+          python3 -m unittest discover -s proofs-verifier/commit-reveal/tests -v
+          python3 -m unittest discover -s proofs-verifier/upworthy-filter/tests -v
+
+      - name: Cross-verify format-sample canary bundle offline
+        run: |
+          python3 proofs-verifier/merkle/verify_batch.py proofs-verifier/samples/canary-format-sample
+          (cd proofs-verifier/samples/canary-format-sample && sha256sum -c SHA256SUMS.txt)
+          for f in proofs-verifier/samples/canary-format-sample/*.json proofs-verifier/samples/canary-format-sample/*.jsonl; do
+            python3 trust-perimeter/gate/zero_pii_gate.py "$f" > /dev/null
+          done
+          for MODE in jcs sorted-compact; do
+            python3 trust-perimeter/verifier-cli/wetware_verify.py verify \
+              proofs-verifier/samples/canary-format-sample/MANIFEST.json \
+              --public-key proofs-verifier/samples/canary-format-sample/public_key.pem \
+              --canonicalization "${MODE}"
+          done
+
+  lean4-boundary-proofs:
+    name: Lean 4 Boundary Proofs & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 proofs and verify zero sorryAx / zero custom axioms
+        working-directory: trust-perimeter/lean
+        run: |
+          lake build
+          AXIOMS="$(lake env lean AxiomCheck.lean)"
+          echo "$AXIOMS"
+          if echo "$AXIOMS" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected in Lean proofs"
+            exit 1
+          fi
+          if echo "$AXIOMS" | grep -vE "^'Wetware\.[^']+' depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$" | grep -q "."; then
+            echo "ERROR: unexpected custom axiom detected"
+            exit 1
+          fi

@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "artifacts_sha256_verified": true,
+    "cleanroom_pii_failures": 0,
+    "manifest_cleanroom_passed": true,
+    "manifest_signature_valid": true,
+    "merkle_inclusion_proofs_passed": 15,
+    "merkle_inclusion_proofs_verified": true,
+    "merkle_root_match": true,
+    "nutrition_card_reconciled": true,
+    "pack_tier": "public_canary_slice",
+    "records_verified": 15,
+    "schema_failures": 0
+  },
+  "errors": [],
+  "key_id": "efce565974872099",
+  "pack_dir": "canary",
+  "receipt_sha256": "f4b0dd90bf9ff95371f3185360245534a14890756a6da7b52682f7e24b63e8bb",
+  "run_id": "wetware-eval-v0.1-canary",
+  "verified": true
+}

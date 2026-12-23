@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wetware.doverintel.com/schemas/wetware-receipt.v1.schema.json",
+  "title": "Wetware Detached Cryptographic Receipt (v1)",
+  "description": "Strict JSON Schema for standalone detached cryptographic receipts binding canonical payload SHA-256 digest, schema version, policy hash, zero-PII/non-biometric privacy attestation, and Ed25519 signature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "product",
+    "canonicalization",
+    "hash_algorithm",
+    "receipt_sha256",
+    "policy_hash",
+    "timestamp_utc",
+    "privacy_attestation",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "wetware.receipt.v1"
+    },
+    "payload_schema_version": {
+      "type": "string",
+      "enum": ["wetware.output.v1", "wetware.input.v1", "wetware.license.v1"]
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "local-engine",
+        "drift-sentinel-feed",
+        "drift-feed",
+        "clean-room-eval-pack",
+        "cleanroom-pack"
+      ]
+    },
+    "canonicalization": {
+      "type": "string",
+      "enum": [
+        "rfc8785-jcs",
+        "sorted-keys-utf8-compact-json"
+      ]
+    },
+    "hash_algorithm": {
+      "const": "SHA-256"
+    },
+    "receipt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,9})?(?:Z|\\+00:00)$"
+    },
+    "privacy_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pii_fields_ingested",
+        "biometric_inputs",
+        "network_egress_bytes"
+      ],
+      "properties": {
+        "pii_fields_ingested": { "type": "integer", "const": 0 },
+        "biometric_inputs": { "type": "integer", "const": 0 },
+        "network_egress_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "sig", "key_id"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}={0,2}$"
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        }
+      }
+    }
+  }
+}

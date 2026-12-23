@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wetware.doverintel.com/schemas/wetware-input-record.v1.schema.json",
+  "title": "Wetware Input Record (v1)",
+  "description": "Input record schema for text, timing patterns, and allowlisted non-personal metadata. Enforces zero-PII, non-biometric MIME types, and EU AI Act Art. 5(1)(f) workplace and education exclusions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "input_scope",
+    "mime_type",
+    "use_context",
+    "eu_ai_act_art5_1_f_attestation"
+  ],
+  "anyOf": [
+    { "required": ["text"] },
+    { "required": ["events"] }
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "wetware.input.v1",
+      "description": "Pinned input record schema version."
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$",
+      "description": "Opaque non-personal synthetic or campaign-bucket identifier (never user/employee/student ID)."
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "local-engine",
+        "drift-sentinel-feed",
+        "drift-feed",
+        "clean-room-eval-pack",
+        "cleanroom-pack"
+      ],
+      "description": "Optional target Wetware product surface."
+    },
+    "input_scope": {
+      "type": "string",
+      "enum": [
+        "text_and_timing_only",
+        "anonymized_commercial_eval"
+      ],
+      "description": "Strict input scope declaration matching live wetware.doverintel.com /api/health and delivery envelopes."
+    },
+    "mime_type": {
+      "type": "string",
+      "enum": [
+        "text/plain",
+        "text/markdown",
+        "application/json"
+      ],
+      "description": "Strict non-biometric MIME allowlist. All audio/*, video/*, image/*, and biometric modalities are rejected."
+    },
+    "use_context": {
+      "type": "string",
+      "enum": [
+        "creative_fatigue",
+        "messaging_saturation",
+        "conversation_drift",
+        "ai_evaluation",
+        "private_deployment",
+        "growth_agency_feed"
+      ],
+      "description": "Permitted commercial or clean-room evaluation context. Excludes workplace, HR, employment, recruiting, education, classroom, student, and proctoring contexts under EU AI Act Art. 5(1)(f)."
+    },
+    "eu_ai_act_art5_1_f_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workplace_or_hr_use",
+        "education_or_student_use",
+        "biometric_or_av_input"
+      ],
+      "properties": {
+        "workplace_or_hr_use": {
+          "const": false,
+          "description": "Must be false: EU AI Act Art. 5(1)(f) prohibits emotion/state inference in workplace institutions."
+        },
+        "education_or_student_use": {
+          "const": false,
+          "description": "Must be false: EU AI Act Art. 5(1)(f) prohibits emotion/state inference in educational institutions."
+        },
+        "biometric_or_av_input": {
+          "const": false,
+          "description": "Must be false: Wetware accepts non-biometric text and relative timing patterns only."
+        }
+      }
+    },
+    "privacy_attestation": {
+      "$ref": "#/$defs/privacyAttestation"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "description": "Single-item non-personal text payload screened by the Zero-PII gate."
+    },
+    "timing_events": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/timingEvent"
+      },
+      "description": "Relative non-identifying timing patterns (millisecond offsets, durations, cadence buckets)."
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2048,
+      "items": {
+        "$ref": "#/$defs/sequenceEvent"
+      },
+      "description": "Ordered multi-step text + relative timing trajectory (creative fatigue timeline, messaging saturation sequence, or multi-turn conversation drift trajectory)."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Strict allowlist of non-personal caller metadata fields. Unknown or PII-bearing keys are rejected or stripped before canonicalization.",
+      "properties": {
+        "campaign_bucket": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "channel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cohort_region": {
+          "type": "string",
+          "enum": [
+            "EU_UK_PUBLIC_ARCHIVE",
+            "DE", "FR", "GB", "NL", "IE", "ES", "IT", "PT", "BE", "AT", "SE", "PL",
+            "SYNTHETIC_CLEANROOM",
+            "GLOBAL_NON_PERSONAL"
+          ]
+        },
+        "cohort_tag": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "creative_slot": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "creative_fatigue",
+            "messaging_saturation",
+            "conversation_drift",
+            "commercial_marketing",
+            "support_operations",
+            "ai_eval_cleanroom"
+          ]
+        },
+        "eval_split": {
+          "type": "string",
+          "enum": ["train_cleanroom", "validation", "evaluation", "canary", "conformance"]
+        },
+        "format_tag": {
+          "type": "string",
+          "enum": ["reel", "story", "feed_video", "static", "carousel", "text_post", "chat_turn", "email_copy"]
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+        },
+        "surface": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "window_id": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    }
+  },
+  "$defs": {
+    "privacyAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pii_fields_ingested", "biometric_inputs"],
+      "properties": {
+        "pii_fields_ingested": { "const": 0 },
+        "biometric_inputs": { "const": 0 },
+        "network_egress_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "timingEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offset_ms"],
+      "properties": {
+        "offset_ms": { "type": "integer", "minimum": 0 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "cadence_ms": { "type": "integer", "minimum": 0 },
+        "channel_tag": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "event_type": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "sequenceEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_index", "offset_ms", "text"],
+      "properties": {
+        "step_index": { "type": "integer", "minimum": 0 },
+        "offset_ms": { "type": "integer", "minimum": 0 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "channel_tag": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "role": {
+          "type": "string",
+          "enum": ["creative_variant", "campaign_message", "assistant", "caller_prompt", "system_template"]
+        },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "impressions_bucket": { "type": "integer", "minimum": 0 },
+        "frequency_cap": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

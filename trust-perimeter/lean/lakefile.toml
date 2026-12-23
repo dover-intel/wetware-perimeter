@@ -1,0 +1,6 @@
+name = "wetware_perimeter"
+version = "0.1.0"
+defaultTargets = ["Wetware"]
+
+[[lean_lib]]
+name = "Wetware"

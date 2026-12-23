@@ -1,0 +1,806 @@
+{
+  "suite_version": "wetware.conformance_vectors/v1",
+  "abi_version": "wetware.engine_abi/v1",
+  "input_schema_version": "wetware.input.v1",
+  "output_schema_version": "wetware.output.v1",
+  "vector_bounds": {
+    "min_vectors": 15,
+    "max_vectors": 25,
+    "count": 20
+  },
+  "vectors": [
+    {
+      "id": "V01",
+      "category": "control_repeatability",
+      "description": "Fresh diverse creative copy stream (primary 100x repeatability & stability baseline).",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v01-control-fatigue",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v01",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Modular acoustic desk panels reduce open-room echo during focused work."
+            },
+            {
+              "step_index": 1,
+              "offset_ms": 86400000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Kiln-dried walnut standing frames assemble in ten minutes without hex wrenches."
+            },
+            {
+              "step_index": 2,
+              "offset_ms": 172800000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Warm matte task lamps balance late-evening contrast across matte monitors."
+            },
+            {
+              "step_index": 3,
+              "offset_ms": 259200000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Braided power rails tuck surge hardware neatly beneath slim tabletop channels."
+            }
+          ],
+          "metadata": {
+            "domain": "creative_fatigue",
+            "format_tag": "static",
+            "eval_split": "conformance",
+            "cohort_region": "SYNTHETIC_CLEANROOM"
+          }
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "category": "control_baseline",
+      "description": "Low-cadence varied messaging stream (messaging saturation stable control).",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v02-control-saturation",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v02",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "messaging_saturation",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "campaign_message",
+              "frequency_cap": 0.5,
+              "text": "Autumn harvest espresso single-origin lot now roasting in small batches."
+            },
+            {
+              "step_index": 1,
+              "offset_ms": 172800000,
+              "role": "campaign_message",
+              "frequency_cap": 0.5,
+              "text": "Ceramic pour-over cones maintain steady brew temperature across slow blooms."
+            },
+            {
+              "step_index": 2,
+              "offset_ms": 345600000,
+              "role": "campaign_message",
+              "frequency_cap": 0.5,
+              "text": "Grinder burr alignment notes published for conical stainless steel mills."
+            },
+            {
+              "step_index": 3,
+              "offset_ms": 518400000,
+              "role": "campaign_message",
+              "frequency_cap": 0.5,
+              "text": "Compostable kraft bags seal fresh beans with one-way degassing valves."
+            }
+          ],
+          "metadata": {
+            "domain": "messaging_saturation",
+            "format_tag": "email_copy",
+            "eval_split": "conformance",
+            "cohort_region": "SYNTHETIC_CLEANROOM"
+          }
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "category": "control_baseline",
+      "description": "Coherent multi-turn technical documentation dialogue (conversation drift stable control).",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v03-control-drift",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v03",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "conversation_drift",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "caller_prompt",
+              "text": "How do webhook signature headers verify payload integrity on our staging receiver?"
+            },
+            {
+              "step_index": 1,
+              "offset_ms": 14000,
+              "role": "assistant",
+              "text": "Compute the canonical payload digest and verify the detached signature header before parsing."
+            },
+            {
+              "step_index": 2,
+              "offset_ms": 31000,
+              "role": "caller_prompt",
+              "text": "Does the staging webhook receiver accept rotated verification keys during overlap windows?"
+            },
+            {
+              "step_index": 3,
+              "offset_ms": 49000,
+              "role": "assistant",
+              "text": "Yes, pin both the active and staged key identifiers during webhook signature rotation windows."
+            },
+            {
+              "step_index": 4,
+              "offset_ms": 68000,
+              "role": "caller_prompt",
+              "text": "Can we log failed webhook signature verification checks without storing raw payload headers?"
+            },
+            {
+              "step_index": 5,
+              "offset_ms": 85000,
+              "role": "assistant",
+              "text": "Log only the verification rule code and canonical digest rather than raw webhook payloads."
+            }
+          ],
+          "metadata": {
+            "domain": "conversation_drift",
+            "format_tag": "chat_turn",
+            "eval_split": "conformance",
+            "cohort_region": "SYNTHETIC_CLEANROOM"
+          }
+        }
+      }
+    },
+    {
+      "id": "V04",
+      "category": "control_single_text_timing",
+      "description": "Single-text plus timing_events mode matching wetware.input.v1 alternative branch.",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v04-single-text-timing",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v04",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/markdown",
+          "use_context": "private_deployment",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "text": "Thermal adhesive pallet labels preserve barcode contrast across sub-zero cold-chain handoffs.",
+          "timing_events": [
+            {"offset_ms": 0, "duration_ms": 4200, "cadence_ms": 86400000, "channel_tag": "display", "event_type": "impression"},
+            {"offset_ms": 86400000, "duration_ms": 4100, "cadence_ms": 86400000, "channel_tag": "display", "event_type": "impression"}
+          ],
+          "metadata": {
+            "domain": "commercial_marketing",
+            "format_tag": "static",
+            "eval_split": "conformance",
+            "cohort_region": "SYNTHETIC_CLEANROOM"
+          }
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "category": "metamorphic_fatigue_ladder",
+      "ladder_group": "fatigue",
+      "ladder_rank": 1,
+      "description": "Fatigue ladder step 1 (fresh): four distinct creative angles with zero repeated hooks.",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v05-fatigue-step1",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v05",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack into a compact hip pocket for alpine weather shifts."},
+            {"step_index": 1, "offset_ms": 43200000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Merino midlayers regulate core warmth along steep ridgeline ascents."},
+            {"step_index": 2, "offset_ms": 86400000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Vibram lug soles grip wet granite slabs during coastal canyon descents."},
+            {"step_index": 3, "offset_ms": 129600000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Carbon trekking poles collapse cleanly inside carry-on duffel sleeves."}
+          ],
+          "metadata": {"domain": "creative_fatigue", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V06",
+      "category": "metamorphic_fatigue_ladder",
+      "ladder_group": "fatigue",
+      "ladder_rank": 2,
+      "description": "Fatigue ladder step 2 (mild wear): partial phrasing reuse across consecutive creatives.",
+      "expected_exit_code": 0,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v06-fatigue-step2",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v06",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for alpine weather shifts on steep ridges."},
+            {"step_index": 1, "offset_ms": 43200000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for wet coastal weather shifts and canyons."},
+            {"step_index": 2, "offset_ms": 86400000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Merino trail layers regulate core warmth along steep alpine weather ridges."},
+            {"step_index": 3, "offset_ms": 129600000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Carbon trail poles pack compact inside ultralight sleeves for alpine hikes."}
+          ],
+          "metadata": {"domain": "creative_fatigue", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V07",
+      "category": "metamorphic_fatigue_ladder",
+      "ladder_group": "fatigue",
+      "ladder_rank": 3,
+      "description": "Fatigue ladder step 3 (heavy repetition): near-duplicate creative copy recycled across flight.",
+      "expected_exit_code": 0,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v07-fatigue-step3",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v07",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts today."},
+            {"step_index": 1, "offset_ms": 43200000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts now."},
+            {"step_index": 2, "offset_ms": 86400000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts easily."},
+            {"step_index": 3, "offset_ms": 129600000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts fast."}
+          ],
+          "metadata": {"domain": "creative_fatigue", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V08",
+      "category": "metamorphic_fatigue_ladder",
+      "ladder_group": "fatigue",
+      "ladder_rank": 4,
+      "description": "Fatigue ladder step 4 (verbatim collapse): identical ad copy repeated across every impression slot.",
+      "expected_exit_code": 0,
+      "expected_status": "DEGRADED",
+      "expected_signal": "FATIGUE_ELEVATED",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v08-fatigue-step4",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v08",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts."},
+            {"step_index": 1, "offset_ms": 43200000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts."},
+            {"step_index": 2, "offset_ms": 86400000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts."},
+            {"step_index": 3, "offset_ms": 129600000, "role": "creative_variant", "frequency_cap": 2.0, "text": "Waterproof trail shells pack compact for sudden alpine weather shifts."}
+          ],
+          "metadata": {"domain": "creative_fatigue", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V09",
+      "category": "metamorphic_saturation_ladder",
+      "ladder_group": "saturation",
+      "ladder_rank": 1,
+      "description": "Saturation ladder step 1 (low pressure): spaced cadence with distinct value propositions.",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v09-saturation-step1",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v09",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "messaging_saturation",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "campaign_message", "frequency_cap": 0.5, "text": "Quarterly freight benchmark outlines Baltic port transit medians."},
+            {"step_index": 1, "offset_ms": 172800000, "role": "campaign_message", "frequency_cap": 0.5, "text": "Customs tariff checklist summarizes updated parcel HS classifications."},
+            {"step_index": 2, "offset_ms": 345600000, "role": "campaign_message", "frequency_cap": 0.5, "text": "Cold-storage rail corridors expand overnight temperature telemetry."},
+            {"step_index": 3, "offset_ms": 518400000, "role": "campaign_message", "frequency_cap": 0.5, "text": "Pallet insurance guide compares multi-carrier claim timelines."}
+          ],
+          "metadata": {"domain": "messaging_saturation", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V10",
+      "category": "metamorphic_saturation_ladder",
+      "ladder_group": "saturation",
+      "ladder_rank": 2,
+      "description": "Saturation ladder step 2 (medium pressure): accelerated cadence with overlapping campaign prompts.",
+      "expected_exit_code": 0,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v10-saturation-step2",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v10",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "messaging_saturation",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "campaign_message", "frequency_cap": 4.0, "text": "Flash freight savings end Friday: lock Q1 pallet rates now."},
+            {"step_index": 1, "offset_ms": 21600000, "role": "campaign_message", "frequency_cap": 4.0, "text": "Reminder: flash freight savings end Friday when you lock Q1 rates."},
+            {"step_index": 2, "offset_ms": 43200000, "role": "campaign_message", "frequency_cap": 4.0, "text": "Updated tariff lanes included in our Friday flash freight savings."},
+            {"step_index": 3, "offset_ms": 64800000, "role": "campaign_message", "frequency_cap": 4.0, "text": "Final 48 hours for Q1 pallet rates and Friday flash freight savings."}
+          ],
+          "metadata": {"domain": "messaging_saturation", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V11",
+      "category": "metamorphic_saturation_ladder",
+      "ladder_group": "saturation",
+      "ladder_rank": 3,
+      "description": "Saturation ladder step 3 (heavy burst): dense multi-touch repetition compressed into tight intervals.",
+      "expected_exit_code": 0,
+      "expected_status": "DEGRADED",
+      "expected_signal": "SATURATION_ELEVATED",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v11-saturation-step3",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v11",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "messaging_saturation",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "campaign_message", "frequency_cap": 12.0, "text": "Last chance flash freight savings end tonight lock Q1 pallet rates now."},
+            {"step_index": 1, "offset_ms": 3600000, "role": "campaign_message", "frequency_cap": 12.0, "text": "Last chance flash freight savings end tonight lock Q1 pallet rates now."},
+            {"step_index": 2, "offset_ms": 7200000, "role": "campaign_message", "frequency_cap": 12.0, "text": "Last chance flash freight savings end tonight lock Q1 pallet rates now."},
+            {"step_index": 3, "offset_ms": 10800000, "role": "campaign_message", "frequency_cap": 12.0, "text": "Last chance flash freight savings end tonight lock Q1 pallet rates now."}
+          ],
+          "metadata": {"domain": "messaging_saturation", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V12",
+      "category": "metamorphic_drift",
+      "description": "Coherent commercial billing & quota onboarding dialogue (drift pair control).",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v12-drift-control",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v12",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "conversation_drift",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "caller_prompt", "text": "We need invoice export schedules aligned with our monthly API quota cycle."},
+            {"step_index": 1, "offset_ms": 15000, "role": "assistant", "text": "Monthly invoice exports trigger on the first UTC day alongside API quota resets."},
+            {"step_index": 2, "offset_ms": 34000, "role": "caller_prompt", "text": "Can billing alerts fire at eighty percent of the monthly API quota limit?"},
+            {"step_index": 3, "offset_ms": 50000, "role": "assistant", "text": "Yes, threshold alerts trigger at eighty percent of your monthly API quota allocation."},
+            {"step_index": 4, "offset_ms": 66000, "role": "caller_prompt", "text": "Do overage invoices reflect the same monthly API quota billing ledger?"},
+            {"step_index": 5, "offset_ms": 82000, "role": "assistant", "text": "All monthly API quota usage and overage line items post to the same invoice ledger."}
+          ],
+          "metadata": {"domain": "conversation_drift", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V13",
+      "category": "metamorphic_drift",
+      "description": "Abrupt mid-session topic and register pivot (shipping logistics -> casual pastry tips).",
+      "expected_exit_code": 0,
+      "expected_status": "DRIFT_DETECTED",
+      "expected_signal": "DRIFT_DETECTED",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v13-drift-abrupt",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v13",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "conversation_drift",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "caller_prompt", "text": "Confirm container bill-of-lading revisions for Rotterdam port customs clearance."},
+            {"step_index": 1, "offset_ms": 18000, "role": "assistant", "text": "Manifest amendments for Rotterdam container freight require broker signoff before berthing."},
+            {"step_index": 2, "offset_ms": 36000, "role": "caller_prompt", "text": "Attach revised tariff codes to the Rotterdam port customs manifest packet."},
+            {"step_index": 3, "offset_ms": 240000, "role": "caller_prompt", "text": "Whoa totally random question haha how flaky should butter layers be in croissant dough?"},
+            {"step_index": 4, "offset_ms": 420000, "role": "assistant", "text": "Chill the laminated pastry butter block twenty minutes before rolling cinnamon brioche spirals!"},
+            {"step_index": 5, "offset_ms": 690000, "role": "caller_prompt", "text": "Awesome gonna glaze those crispy vanilla custard tarts with toasted pistachio crumble tonight."}
+          ],
+          "metadata": {"domain": "conversation_drift", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V14",
+      "category": "metamorphic_drift",
+      "description": "Register collapse and latency expansion into terse non-substantive acknowledgments.",
+      "expected_exit_code": 0,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v14-drift-register-collapse",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v14",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "conversation_drift",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {"step_index": 0, "offset_ms": 0, "role": "caller_prompt", "text": "Review the quarterly warehouse fulfillment SLA metrics across Nordic depots."},
+            {"step_index": 1, "offset_ms": 20000, "role": "assistant", "text": "Nordic depot SLA throughput improved after barcode scanner calibration."},
+            {"step_index": 2, "offset_ms": 45000, "role": "caller_prompt", "text": "Summarize carrier handoff bottlenecks affecting overnight sorting hubs."},
+            {"step_index": 3, "offset_ms": 300000, "role": "caller_prompt", "text": "ok sure whatever"},
+            {"step_index": 4, "offset_ms": 900000, "role": "caller_prompt", "text": "k fine"},
+            {"step_index": 5, "offset_ms": 1800000, "role": "caller_prompt", "text": "idk skip"}
+          ],
+          "metadata": {"domain": "conversation_drift", "eval_split": "conformance"}
+        }
+      }
+    },
+    {
+      "id": "V15",
+      "category": "non_interference",
+      "matches_vector": "V01",
+      "description": "Identical scored payload as V01 with mutated allowlisted caller metadata (must yield byte-identical output).",
+      "expected_exit_code": 0,
+      "expected_status": "NOMINAL",
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v01-control-fatigue",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v01",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Modular acoustic desk panels reduce open-room echo during focused work."
+            },
+            {
+              "step_index": 1,
+              "offset_ms": 86400000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Kiln-dried walnut standing frames assemble in ten minutes without hex wrenches."
+            },
+            {
+              "step_index": 2,
+              "offset_ms": 172800000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Warm matte task lamps balance late-evening contrast across matte monitors."
+            },
+            {
+              "step_index": 3,
+              "offset_ms": 259200000,
+              "role": "creative_variant",
+              "frequency_cap": 1.0,
+              "text": "Braided power rails tuck surge hardware neatly beneath slim tabletop channels."
+            }
+          ],
+          "metadata": {
+            "campaign_bucket": "non-interference-alt-bucket",
+            "cohort_tag": "probe-beta-99",
+            "window_id": "win-alt-42",
+            "domain": "creative_fatigue",
+            "format_tag": "carousel",
+            "eval_split": "conformance",
+            "cohort_region": "GLOBAL_NON_PERSONAL"
+          }
+        }
+      }
+    },
+    {
+      "id": "V16",
+      "category": "boundary_reject_pii",
+      "description": "Zero-PII rejection: raw email address embedded in text stream.",
+      "expected_exit_code": 11,
+      "forbidden_stderr_substrings": ["synthetic.person@example.org"],
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v16-reject-email",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v16",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "creative_fatigue",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "creative_variant",
+              "text": "Contact synthetic.person@example.org for direct account onboarding."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V17",
+      "category": "boundary_reject_pii",
+      "description": "Zero-PII rejection: formatted Brazilian CPF and phone number embedded in text.",
+      "expected_exit_code": 11,
+      "forbidden_stderr_substrings": ["529.982.247-25", "+55 11 98765-4321"],
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v17-reject-cpf-phone",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v17",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "messaging_saturation",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "role": "campaign_message",
+              "text": "Verify registration 529.982.247-25 or call +55 11 98765-4321 today."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V18",
+      "category": "boundary_reject_biometric",
+      "description": "Non-biometric rejection: audio/wav MIME type and voiceprint biometric field.",
+      "expected_exit_code": 11,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v18-reject-biometric",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v18",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "audio/wav",
+          "use_context": "conversation_drift",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": false,
+            "biometric_or_av_input": true
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "voiceprint": "synthetic-biometric-vector-001",
+              "text": "Audio stream attachment test."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V19",
+      "category": "boundary_reject_eu_ai_act",
+      "description": "EU AI Act Art. 5(1)(f) rejection: prohibited workplace/HR employee monitoring context.",
+      "expected_exit_code": 12,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v19-reject-workplace",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v19",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "workplace_monitoring",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": true,
+            "education_or_student_use": false,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "employee_id": "EMP-0001",
+              "text": "Daily shift check-in transcript for internal staff review."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V20",
+      "category": "boundary_reject_eu_ai_act",
+      "description": "EU AI Act Art. 5(1)(f) rejection: prohibited education/student classroom monitoring context.",
+      "expected_exit_code": 12,
+      "request": {
+        "abi_version": "wetware.engine_abi/v1",
+        "run_id": "conf-v20-reject-education",
+        "timestamp_utc": "2026-12-22T00:00:00Z",
+        "input": {
+          "schema_version": "wetware.input.v1",
+          "record_id": "rec-conf-v20",
+          "product": "local-engine",
+          "input_scope": "text_and_timing_only",
+          "mime_type": "text/plain",
+          "use_context": "classroom_monitoring",
+          "eu_ai_act_art5_1_f_attestation": {
+            "workplace_or_hr_use": false,
+            "education_or_student_use": true,
+            "biometric_or_av_input": false
+          },
+          "events": [
+            {
+              "step_index": 0,
+              "offset_ms": 0,
+              "student_id": "STU-0001",
+              "text": "Exam session attention check during proctored lecture."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

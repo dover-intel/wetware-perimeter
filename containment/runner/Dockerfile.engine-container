@@ -1,0 +1,11 @@
+# Minimal scratch OCI image template for the closed compiled Wetware binary.
+# Zero shell, zero package manager, zero network utilities, non-root execution.
+# Build context must provide the statically linked, Ed25519-verified engine binary.
+FROM scratch
+
+COPY --chmod=0555 wetware-engine /opt/wetware/wetware-engine
+
+USER 65534:65534
+WORKDIR /work
+
+ENTRYPOINT ["/opt/wetware/wetware-engine"]

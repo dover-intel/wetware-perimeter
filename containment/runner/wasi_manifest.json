@@ -1,0 +1,62 @@
+{
+  "manifest_version": "wetware.wasi_containment/v1",
+  "abi_version": "wetware.engine_abi/v1",
+  "runtime": {
+    "engine": "wasmtime",
+    "wasi_target": "wasm32-wasip2",
+    "compatible_targets": [
+      "wasm32-wasip1",
+      "wasm32-wasip2"
+    ]
+  },
+  "preflight": {
+    "require_release_manifest": true,
+    "require_ed25519_signature": true,
+    "require_sha256_match": true,
+    "require_pinned_public_key": true
+  },
+  "capabilities": {
+    "network_sockets": false,
+    "inherit_network": false,
+    "ip_name_lookup": false,
+    "http_outbound": false,
+    "tcplisten": false,
+    "inherit_env": false,
+    "allowed_env": {
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "WETWARE_DETERMINISTIC": "1",
+      "WETWARE_ENABLE_MEDIA_ADAPTER": "0"
+    },
+    "preopened_dirs": [
+      {
+        "role": "input",
+        "guest_path": "/in",
+        "permissions": "ro",
+        "required": true
+      },
+      {
+        "role": "output",
+        "guest_path": "/out",
+        "permissions": "rw",
+        "required": true
+      }
+    ],
+    "host_filesystem_root": false,
+    "stdio": {
+      "stdin": "pipe",
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "determinism": {
+    "nan_canonicalization": true,
+    "threads": false,
+    "relaxed_simd": false,
+    "zero_phone_home": true
+  },
+  "resource_limits": {
+    "max_memory_mb": 256,
+    "timeout_seconds": 30
+  }
+}
